@@ -20,12 +20,12 @@
  * Generated test for ${testName}
  */
 @Test
-@InjectMojo(goal = "check")
+@InjectMojo(goal = "check", pom = "classpath:${pomPath}")
 @Basedir("${basedir}")
 public void ${funcName}Test(RatCheckMojo mojo) throws MojoExecutionException {
     String baseDir = "${basedir}";
     when(mojo.project.getBuild()).thenReturn(mock());
-    when(mojo.project.getBuild().getDirectory()).thenReturn(baseDir + "/target");
+    when(mojo.project.getBuild().getDirectory()).thenReturn("${builddir}");
     TestData testData = testDataMap.get("${testName}");
     testData.setupFiles(Paths.get(baseDir));
     if (testData.getExpectedException() != null) {
