@@ -31,8 +31,17 @@ public void ${funcName}Test(RatCheckMojo mojo) throws MojoExecutionException {
     if (testData.getExpectedException() != null) {
         assertThatThrownBy(mojo::execute).hasMessageContaining(testData.getExpectedException().getMessage());
     } else {
-        mojo.execute();
+        boolean checkFailed = false;
+        try {
+            mojo.execute();
+        } catch (MojoExecutionException e) {
+            if (!(e.getCause() instanceof RatCheckException)) {
+                throw e;
+            }
+            checkFailed = true;
+        }
         ValidatorData validatorData = new ValidatorData(mojo.getOutput(), baseDir);
         testData.getValidator().accept(validatorData);
+        assertThat(checkFailed).as("Mojo failed the check").isEqualTo(validatorData.getConfiguration().getClaimValidator().hasErrors());
     }
 }
