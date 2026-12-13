@@ -43,7 +43,7 @@ public class MavenTest {
 
     static ReportTestDataProvider reportTestDataProvider = new ReportTestDataProvider();
 
-    final Map<String, TestData> testDataMap = reportTestDataProvider.getOptionTestMap(MavenOption.UNSUPPORTED_SET);
+    final Map<String, TestData> testDataMap = reportTestDataProvider.getOptionTestMap(new MavenOptionCollection());
 
     @AfterAll
     @EnabledOnOs(OS.WINDOWS)

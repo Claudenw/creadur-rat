@@ -248,6 +248,7 @@ public final class TestGenerator {
             FileUtils.mkDir(testPath.toFile());
             //CasedString casedTestName = new CasedString(CasedString.StringCase.CAMEL, testData.getClassName());
             context.put("testName", testData.getTestName());
+            context.put("funcName", testData.getTestName().replaceAll("[^A-Za-z0-9_]", "_"));
             methodTemplate.merge(context, funcCode);
 
             File pomFile = testPath.resolve("pom.xml").toFile();
