@@ -26,6 +26,10 @@ public void ${funcName}Test(RatCheckMojo mojo) throws MojoExecutionException {
     String baseDir = "${basedir}";
     when(mojo.project.getBuild()).thenReturn(mock());
     when(mojo.project.getBuild().getDirectory()).thenReturn("${builddir}");
+    if (mojo.getValues(Arg.OUTPUT_FILE).isEmpty()) {
+        // keep the report out of the scanned test data
+        mojo.setOutputFile(Paths.get("${builddir}").toAbsolutePath().resolve("rat.txt").toString());
+    }
     TestData testData = testDataMap.get("${testName}");
     testData.setupFiles(Paths.get(baseDir));
     if (testData.getExpectedException() != null) {
