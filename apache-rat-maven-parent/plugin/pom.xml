@@ -198,25 +198,24 @@
               </arguments>
             </configuration>
           </execution>
-<!--          <execution>-->
-<!--            <id>generate-rat-tests</id>-->
-<!--            <goals>-->
-<!--              <goal>java</goal>-->
-<!--            </goals>-->
-<!--            <phase>generate-test-sources</phase>-->
-<!--            <configuration>-->
-<!--              <skip>true</skip>-->
-<!--              <mainClass>org.apache.rat.maven.tools.TestGenerator</mainClass>-->
-<!--              <arguments>-->
-<!--                <argument>-t</argument>-->
-<!--                <argument>${project.build.testSourceDirectory}</argument>-->
-<!--                <argument>-r</argument>-->
-<!--                <argument>${project.build.testSourceDirectory}/../resources</argument>-->
-<!--                <argument>-p</argument>-->
-<!--                <argument>org.apache.rat.maven</argument>-->
-<!--              </arguments>-->
-<!--            </configuration>-->
-<!--          </execution>-->
+          <execution>
+            <id>generate-rat-tests</id>
+            <goals>
+              <goal>java</goal>
+            </goals>
+            <phase>generate-test-sources</phase>
+            <configuration>
+              <mainClass>org.apache.rat.maven.tools.TestGenerator</mainClass>
+              <arguments>
+                <argument>-t</argument>
+                <argument>${project.build.testSourceDirectory}</argument>
+                <argument>-r</argument>
+                <argument>${project.build.testSourceDirectory}/../resources</argument>
+                <argument>-p</argument>
+                <argument>org.apache.rat.maven</argument>
+              </arguments>
+            </configuration>
+          </execution>
           <execution>
             <id>Initial site generation</id>
             <phase>pre-site</phase>

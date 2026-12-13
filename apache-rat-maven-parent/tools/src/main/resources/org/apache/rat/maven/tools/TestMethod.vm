@@ -20,19 +20,32 @@
  * Generated test for ${testName}
  */
 @Test
-@InjectMojo(goal = "check")
+@InjectMojo(goal = "check", pom = "classpath:${pomPath}")
 @Basedir("${basedir}")
 public void ${funcName}Test(RatCheckMojo mojo) throws MojoExecutionException {
     String baseDir = "${basedir}";
     when(mojo.project.getBuild()).thenReturn(mock());
-    when(mojo.project.getBuild().getDirectory()).thenReturn(baseDir + "/target");
+    when(mojo.project.getBuild().getDirectory()).thenReturn("${builddir}");
+    if (mojo.getValues(Arg.OUTPUT_FILE).isEmpty()) {
+        // keep the report out of the scanned test data
+        mojo.setOutputFile(Paths.get("${builddir}").toAbsolutePath().resolve("rat.txt").toString());
+    }
     TestData testData = testDataMap.get("${testName}");
     testData.setupFiles(Paths.get(baseDir));
     if (testData.getExpectedException() != null) {
         assertThatThrownBy(mojo::execute).hasMessageContaining(testData.getExpectedException().getMessage());
     } else {
-        mojo.execute();
+        boolean checkFailed = false;
+        try {
+            mojo.execute();
+        } catch (MojoExecutionException e) {
+            if (!(e.getCause() instanceof RatCheckException)) {
+                throw e;
+            }
+            checkFailed = true;
+        }
         ValidatorData validatorData = new ValidatorData(mojo.getOutput(), baseDir);
         testData.getValidator().accept(validatorData);
+        assertThat(checkFailed).as("Mojo failed the check").isEqualTo(validatorData.getConfiguration().getClaimValidator().hasErrors());
     }
 }

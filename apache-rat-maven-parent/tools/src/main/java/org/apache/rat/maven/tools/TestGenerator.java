@@ -248,9 +248,16 @@ public final class TestGenerator {
             FileUtils.mkDir(testPath.toFile());
             //CasedString casedTestName = new CasedString(CasedString.StringCase.CAMEL, testData.getClassName());
             context.put("testName", testData.getTestName());
+            context.put("funcName", testData.getTestName().replaceAll("[^A-Za-z0-9_]", "_"));
+            context.put("pomPath", "/" + packageName.toCase(CasedString.StringCase.SLASH) + "/stubs-poms/" + context.get("funcName") + ".xml");
+            context.put("builddir", Paths.get("target/test-classes").resolve(packageName.toCase(CasedString.StringCase.SLASH))
+                    .resolve("stubs-build").resolve((String) context.get("funcName")));
             methodTemplate.merge(context, funcCode);
 
-            File pomFile = testPath.resolve("pom.xml").toFile();
+            // the pom lives outside of the scanned stub directory so that it is not part of the report.
+            Path pomDir = resourceDirectory.resolve(packageName.toCase(CasedString.StringCase.SLASH)).resolve("stubs-poms");
+            FileUtils.mkDir(pomDir.toFile());
+            File pomFile = pomDir.resolve(context.get("funcName") + ".xml").toFile();
             try (FileWriter writer = new FileWriter(pomFile, StandardCharsets.UTF_8)) {
                 writer.append(buildPom(testData));
             }
